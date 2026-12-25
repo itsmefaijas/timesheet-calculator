@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timesheet Calculator — hours, breaks, overtime, pay</title>
+<meta name="description" content="Weekly timesheet: start and end times, breaks, overnight shifts, daily and weekly overtime, and pay. Free, offline, nothing uploaded.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Timesheet Calculator</h1><p>Hours, breaks, overtime and pay for one week</p></header>
+<main>
+<section class="card">
+  <div class="row">
+    <label class="field">Employee<input id="name" placeholder="Name"></label>
+    <label class="field">Week starting<input id="weekStart" type="date"></label>
+    <label class="field">Hourly rate<input id="rate" type="number" min="0" step="0.001" value="0"></label>
+    <label class="field">Overtime ×<input id="mult" type="number" min="1" step="0.05" value="1.25"></label>
+    <label class="field">Normal hours / day<input id="daily" type="number" min="0" step="0.5" value="8"></label>
+    <label class="field">Normal hours / week<input id="weekly" type="number" min="0" step="0.5" value="48"></label>
+  </div>
+  <p class="note">Overtime is the larger of the daily excess and the weekly excess, so no hour counts twice. A shift that ends before it starts runs past midnight.</p>
+</section>
+<section class="card">
+  <table><thead><tr><th>Day</th><th>Start</th><th>End</th><th>Break (min)</th><th class="num">Worked</th><th class="num">OT</th></tr></thead><tbody id="days"></tbody></table>
+  <div class="row"><button id="fill" type="button">Fill Sun–Thu 9:00–17:00</button><button id="clear" type="button">Clear</button><button id="csv" type="button">Download CSV</button><button class="primary" type="button" onclick="print()">Print</button></div>
+</section>
+<section class="card totals" aria-live="polite">
+  <div>Total<b id="tTotal">0:00</b></div><div>Regular<b id="tReg">0:00</b></div><div>Overtime<b id="tOt">0:00</b></div><div>Pay<b id="tPay">0</b></div>
+</section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/timesheet-calculator">Source on GitHub</a> · MIT</footer>
+<script src="timesheet.js"></script><script src="app.js"></script>
+</body></html>
