@@ -10,6 +10,10 @@ A one-week timesheet for small teams: type start and end times and breaks, and i
 - Breaks in minutes, overnight shifts (end before start rolls past midnight)
 - Daily and weekly normal-hour limits; overtime is the larger of the two excesses, so no hour counts twice
 - Hourly rate and overtime multiplier (default 1.25×)
+- **Day types**: work, paid leave (paid at normal hours), day off, and public holiday worked (paid at its own multiplier, 1.5× by default)
+- **Clock in / clock out** buttons fill today's start and end with the current time
+- **Start next week** moves the week date on and clears the days
+- **Team**: save each employee's week and see everyone's hours, overtime and pay with a team total and CSV
 - CSV download (spreadsheet-safe) and print layout
 
 ## Use the maths in code

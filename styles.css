@@ -96,3 +96,10 @@ footer a{color:var(--blue);font-weight:600}
 table{width:100%;border-collapse:collapse}td,th{padding:.3rem;border-bottom:1px solid rgba(127,127,127,.25);text-align:left}
 td input{width:100%;min-width:4.5rem}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem}.totals div{background:rgba(30,159,230,.08);border-radius:.6rem;padding:.6rem}.totals b{display:block;font-size:1.4rem}
+
+/* v3 features */
+td select{padding:.4rem .5rem;min-width:6.5rem}
+tr.t-leave td,tr.t-off td{color:var(--muted)}
+tr.t-holiday td:first-child{color:var(--accent);font-weight:650}
+#team button{padding:.3rem .6rem}
+@media print{#team,#saveTeam,#clockIn{display:none}}

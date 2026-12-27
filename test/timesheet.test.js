@@ -26,3 +26,23 @@ test('weekly limit wins when larger', () => {
   const w = T.week(days, { dailyLimit: 480, weeklyLimit: 2880 });
   assert.equal(w.overtime, 480);
 });
+
+test('leave, days off and public holidays worked', () => {
+  const days = [
+    { start: '09:00', end: '17:00', break: 0 },
+    { type: 'leave' },
+    { type: 'holiday', start: '10:00', end: '14:00', break: 0 },
+    { type: 'off', start: '09:00', end: '17:00' }
+  ];
+  const w = T.week(days, { dailyLimit: 480, rate: 2, otMultiplier: 1.25, holidayMultiplier: 1.5 });
+  assert.equal(w.regular, 480); assert.equal(w.holiday, 240); assert.equal(w.leave, 480); assert.equal(w.total, 720);
+  assert.equal(w.pay, 16 + 12 + 16);
+  assert.equal(w.rows[3].minutes, 0);
+});
+
+test('clock rounding and team summary', () => {
+  assert.equal(T.clock(new Date(2027, 0, 1, 8, 58), 5), '09:00');
+  assert.equal(T.clock(new Date(2027, 0, 1, 23, 59), 5), '00:00');
+  const t = T.team({ Sara: { total: 600, overtime: 60, pay: 20.5 }, Ali: { total: 300, overtime: 0, pay: 10 } });
+  assert.equal(t.rows[0].name, 'Ali'); assert.deepEqual(t.sum, { total: 900, overtime: 60, pay: 30.5 });
+});
