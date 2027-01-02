@@ -34,4 +34,4 @@ Overtime rules differ by country and contract; set the limits and multiplier to 
 
 ## License
 
-MIT © Faijas Thacharakkal
+MIT © Faijas · AutoTechServe
